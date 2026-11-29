@@ -1,6 +1,6 @@
 /**
- * Sitedeki tüm metinler buradan gelir.
- * Kural: sadece doğrulanmış bilgi. Emin olunmayan alan boş bırakılır ve
+ * Sitedeki tüm doğrulanmış metinler ve bağlantılar buradan gelir.
+ * Kural: yalnızca doğrulanmış bilgi. Emin olunmayan alan boş bırakılır ve
  * arayüzde gizlenir; tahminle doldurulmaz.
  */
 
@@ -18,9 +18,9 @@ export interface SiteData {
   city: string;
   /** Discord User ID (Lanyard API için) */
   discordId?: string;
-  /** Gerçek bir CV yayınlanınca doldur; boşken CV linki hiçbir yerde görünmez. */
+  /** Gerçek bir CV yayınlanınca doldur; boşken CV linki görünmez. */
   cvUrl?: string;
-  /** GitHub kısmı şimdilik bilinçli olarak gösterilmiyor. */
+  /** GitHub şimdilik bilinçli olarak gösterilmiyor. */
   github?: string;
 
   home: {
@@ -31,6 +31,8 @@ export interface SiteData {
       schoolShort: string;
       program: string;
       year: number;
+      summary: string;
+      highlights: string[];
     };
     skills: SkillGroup[];
     hobbyTeaser: string;
@@ -46,6 +48,7 @@ export interface SiteData {
       summary: string;
       role: string;
       roles: string[];
+      workSummary: string;
     };
     tools: string[];
   };
@@ -71,6 +74,16 @@ export const site: SiteData = {
       schoolShort: "Nişantaşı Üniversitesi",
       program: "Bankacılık ve Sigortacılık",
       year: 1,
+      summary:
+        "Bankacılık ve sigortacılık temelleri, finansal okuryazarlık, piyasa mekanizmaları ve risk analitiği üzerine eğitim alıyorum.",
+      highlights: [
+        "Temel Bankacılık",
+        "Sigorta Esasları",
+        "Finansal Piyasalar",
+        "MS Excel (Modelleme)",
+        "Risk Analitiği",
+        "Finansal Matematik",
+      ],
     },
     skills: [
       {
@@ -91,16 +104,18 @@ export const site: SiteData = {
   },
 
   hobby: {
-    lead: "Okul dışındaki vaktimin çoğu FiveM’de geçiyor: script yazıyor, bir sunucunun yönetiminde yer alıyorum.",
+    lead: "Okul dışındaki vaktimin çoğu FiveM’de geçiyor. Lua ile script yazıyor, bir roleplay sunucusunun yönetiminde yer alıyorum.",
     community: {
       name: "Ducks Community",
       motto: { plain: "Los Santos’ta rol yapılmaz.", accent: "Yaşanır." },
       url: "https://duckscommunity.com/",
       urlLabel: "duckscommunity.com",
       summary:
-        "Los Santos’ta geçen, whitelist ile çalışan bir hard roleplay sunucusu. Kalıcı karakterler ve sonuçları olan kararlar üzerine kurulu. Geliştirici ekibi ve 10 kişilik komite ekibiyle sunucunun scriptlerini, yönetimini ve topluluk operasyonunu birlikte yürütüyoruz.",
+        "Los Santos’ta geçen, whitelist ile çalışan bir hard roleplay sunucusu. Kalıcı karakterler ve sonuçları olan kararlar üzerine kurulu. Geliştirici ekibi ve 10 kişilik komite ile sunucunun scriptlerini, yönetimini ve topluluk operasyonunu birlikte yürütüyoruz.",
       role: "Geliştirici ekibi ve 10 kişilik komite; ortaya çıkan iş hepimizin.",
       roles: ["Script geliştirme", "Yönetim", "Komite & Operasyon"],
+      workSummary:
+        "Oyun içi mekanikler, ekonomi dengeleri ve sunucu tarafı optimizasyonları için Lua scriptleri geliştiriyor ve topluluğun yönetim süreçlerinde aktif görev alıyorum.",
     },
     tools: ["Lua", "FiveM", "QBCore", "HTML", "CSS", "JavaScript", "Git"],
   },

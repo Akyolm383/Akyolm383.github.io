@@ -2,122 +2,151 @@ import Link from "next/link";
 import { site } from "@/data/portfolio";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Section from "@/components/Section";
 import ExternalLink from "@/components/ExternalLink";
-import EducationCard from "@/components/EducationCard";
-import DucksCommunityCard from "@/components/DucksCommunityCard";
-import IstanbulCard from "@/components/IstanbulCard";
-import DiscordCard from "@/components/DiscordCard";
-import SpotifyCard from "@/components/SpotifyCard";
-import SkillsCard from "@/components/SkillsCard";
-import SocialConnectCard from "@/components/SocialConnectCard";
-import IdentityCard from "@/components/IdentityCard";
+import LivePresenceStrip from "@/components/LivePresenceStrip";
 
 export default function Home() {
-  const { home } = site;
+  const { home, hobby } = site;
+  const { education } = home;
 
   return (
     <>
       <SiteHeader current="home" />
 
-      <main className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-        {/* 1. Hero Başlığı */}
-        <div className="rise pb-12 pt-14 sm:pt-20 lg:pt-24">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-wider text-subtle">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse shrink-0" />
-            <span>Bankacılık &amp; Sigortacılık</span>
-            <span className="text-zinc-600">·</span>
-            <span className="text-zinc-400">FiveM Geliştirici (Hobi)</span>
-          </div>
-
-          <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-fg sm:text-6xl lg:text-7xl">
+      <main className="mx-auto w-full max-w-[820px] px-5 sm:px-8">
+        {/* Editoryal Giriş */}
+        <section className="pt-12 pb-10 sm:pt-20 sm:pb-12">
+          <h1 className="text-balance text-4xl font-semibold tracking-[-0.035em] text-fg sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
             {site.name}
           </h1>
 
-          <p className="mt-4 font-serif text-2xl leading-tight text-fg/90 sm:text-4xl">
+          <p className="mt-3 text-balance font-serif text-2xl leading-[1.15] text-fg/90 sm:text-4xl">
             {home.tagline.plain}{" "}
-            <span className="italic text-subtle font-normal">{home.tagline.accent}</span>
+            <span className="italic text-accent">{home.tagline.accent}</span>
           </p>
 
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted">
+          <p className="mt-6 max-w-[60ch] text-pretty text-base leading-[1.65] text-muted">
             {home.intro}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm">
             <a
               href={`mailto:${site.email}`}
-              className="rounded-full bg-fg px-5 py-2.5 font-medium text-bg shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_8px_30px_-8px_rgb(255_255_255/0.35)] transition-all hover:-translate-y-px hover:shadow-[0_0_0_1px_rgb(255_255_255/0.2),0_12px_36px_-8px_rgb(255_255_255/0.45)]"
+              className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-medium text-accent-fg transition-colors duration-150 hover:bg-accent-hover active:translate-y-px"
             >
               E-posta gönder
             </a>
 
             <ExternalLink
               href={site.linkedin}
-              className="rounded-full border border-line bg-surface/60 px-4 py-2 text-zinc-300 hover:text-white hover:border-zinc-700 transition-all text-xs font-mono"
+              className="inline-flex min-h-11 items-center rounded-lg border border-line px-4 font-medium text-fg hover:border-line-strong hover:bg-surface active:bg-surface-hover"
             >
-              LinkedIn ↗
+              LinkedIn
             </ExternalLink>
 
             {site.instagram && (
               <ExternalLink
                 href={site.instagram}
-                className="rounded-full border border-line bg-surface/60 px-4 py-2 text-zinc-300 hover:text-white hover:border-zinc-700 transition-all text-xs font-mono"
+                className="inline-flex min-h-11 items-center rounded-lg border border-line px-4 font-medium text-fg hover:border-line-strong hover:bg-surface active:bg-surface-hover"
               >
-                Instagram ↗
+                Instagram
               </ExternalLink>
             )}
 
             {site.cvUrl && (
-              <ExternalLink href={site.cvUrl} className="text-muted hover:text-fg text-sm ml-2">
+              <ExternalLink
+                href={site.cvUrl}
+                className="editorial-link inline-flex min-h-11 items-center px-2 text-sm text-muted"
+              >
                 Özgeçmiş (PDF)
               </ExternalLink>
             )}
           </div>
+        </section>
+
+        {/* Birleşik Canlı Durum Şeridi (Discord & Spotify) */}
+        <div className="pb-10 sm:pb-12">
+          <LivePresenceStrip />
         </div>
 
-        {/* 2. Redesigned Bento Grid Alanı */}
-        <div className="rise space-y-5 pb-16" style={{ "--d": "100ms" } as React.CSSProperties}>
-          {/* 1. Sıra: İki Ana Sütun (Akademik Kariyer 7 cols + Ducks Community Hobi 5 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 min-w-0 items-stretch">
-            <div className="lg:col-span-7 min-w-0 flex flex-col">
-              <EducationCard />
+        {/* Eğitim */}
+        <Section label="Eğitim">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <div>
+                <h3 className="text-lg font-medium tracking-[-0.015em] text-fg">
+                  {education.program}
+                </h3>
+                <p className="mt-0.5 text-sm text-muted">{education.school}</p>
+              </div>
+
+              <span className="font-mono text-xs text-subtle tabular-nums">
+                {education.year}. Sınıf · {site.city}
+              </span>
             </div>
 
-            <div className="lg:col-span-5 min-w-0 flex flex-col">
-              <DucksCommunityCard />
+            <p className="max-w-[58ch] text-pretty">{education.summary}</p>
+
+            <ul className="flex flex-wrap gap-x-2 gap-y-1.5 pt-1 text-xs text-subtle">
+              {education.highlights.map((item, idx) => (
+                <li key={item} className="inline-flex items-center gap-2">
+                  {idx > 0 && (
+                    <span aria-hidden="true" className="text-line-strong">
+                      /
+                    </span>
+                  )}
+                  <span className="text-fg/80">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        {/* Yetenekler */}
+        <Section label="Yetenekler">
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-6">
+            {home.skills.map((group) => (
+              <div key={group.title} className="space-y-2.5">
+                <h3 className="text-xs font-medium text-fg">{group.title}</h3>
+                <ul className="space-y-1.5 text-sm text-muted">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* Hobi */}
+        <Section label="Hobi">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-lg font-medium tracking-[-0.015em] text-fg">
+                {hobby.community.name}
+              </h3>
+              <span className="font-mono text-xs text-subtle">
+                FiveM · Lua
+              </span>
+            </div>
+
+            <p className="max-w-[58ch] text-pretty">{home.hobbyTeaser}</p>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm">
+              <Link href="/hobi/" className="editorial-link font-medium">
+                Ducks Community detayları
+              </Link>
+
+              <ExternalLink
+                href={hobby.community.url}
+                className="editorial-link text-muted"
+              >
+                {hobby.community.urlLabel}
+              </ExternalLink>
             </div>
           </div>
-
-          {/* 2. Sıra: Canlı Telemetri / Live Pulse (3 x 4 cols) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 min-w-0 items-stretch">
-            <div className="lg:col-span-4 min-w-0 flex flex-col">
-              <IstanbulCard />
-            </div>
-
-            <div className="lg:col-span-4 min-w-0 flex flex-col">
-              <DiscordCard />
-            </div>
-
-            <div className="lg:col-span-4 min-w-0 flex flex-col md:col-span-2 lg:col-span-4">
-              <SpotifyCard />
-            </div>
-          </div>
-
-          {/* 3. Sıra: Yetenekler & Araçlar (7 cols) + Dijital Ağ & İletişim (5 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 min-w-0 items-stretch">
-            <div className="lg:col-span-7 min-w-0 flex flex-col">
-              <SkillsCard />
-            </div>
-
-            <div className="lg:col-span-5 min-w-0 flex flex-col">
-              <SocialConnectCard />
-            </div>
-          </div>
-
-          {/* 4. Sıra: ramazan.lua (İmza Kod Kartı) (12 cols) */}
-          <div className="min-w-0">
-            <IdentityCard />
-          </div>
-        </div>
+        </Section>
       </main>
 
       <SiteFooter />

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { site } from "@/data/portfolio";
-import Spotlight from "@/components/Spotlight";
+import { LanyardProvider } from "@/components/LanyardProvider";
 import "./globals.css";
 
-// latin-ext: ğ, ş, ı, İ gibi Türkçe karakterler için gerekli.
+// latin-ext: ğ, ş, ı, İ, ö, ü, ç karakterleri için.
 const geistSans = Geist({
   subsets: ["latin", "latin-ext"],
   variable: "--font-geist-sans",
@@ -15,7 +15,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-// Başlıklardaki italik vurgu için.
 const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
@@ -24,13 +23,15 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const description =
-  "Ramazan Akyol — İstanbul Nişantaşı Üniversitesi Bankacılık ve Sigortacılık öğrencisi.";
+  "Ramazan Akyol, İstanbul Nişantaşı Üniversitesi Bankacılık ve Sigortacılık öğrencisi.";
+
+const themeInitScript = `try{var v=localStorage.getItem("color-scheme");if(v==="light"||v==="dark"){document.documentElement.dataset.theme=v;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=v;}}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.name,
-    template: `%s — ${site.name}`,
+    template: `%s · ${site.name}`,
   },
   description,
   authors: [{ name: site.name }],
@@ -58,10 +59,20 @@ export default function RootLayout({
     <html
       lang="tr"
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <meta
+          name="color-scheme"
+          content="light dark"
+          suppressHydrationWarning
+        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-dvh bg-bg font-sans text-fg antialiased">
-        <Spotlight />
-        <div className="relative z-10 flex min-h-dvh flex-col">{children}</div>
+        <LanyardProvider>
+          <div className="flex min-h-dvh flex-col">{children}</div>
+        </LanyardProvider>
       </body>
     </html>
   );

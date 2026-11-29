@@ -37,9 +37,9 @@ export interface LanyardData {
   discord_user: {
     id: string;
     username: string;
-    avatar: string;
+    avatar: string | null;
     discriminator: string;
-    global_name?: string;
+    global_name?: string | null;
   };
   activities: LanyardActivity[];
   listening_to_spotify: boolean;
@@ -49,9 +49,18 @@ export interface LanyardData {
   active_on_discord_web?: boolean;
 }
 
-export function useLanyard(userId: string | undefined) {
+export interface LanyardState {
+  data: LanyardData | null;
+  loading: boolean;
+}
+
+/**
+ * Tekil Lanyard REST + WebSocket bağlantısı yönetir.
+ * Uygulama kökündeki LanyardProvider içinden bir kez çağrılır.
+ */
+export function useLanyardConnection(userId: string | undefined): LanyardState {
   const [data, setData] = useState<LanyardData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(userId));
 
   useEffect(() => {
     if (!userId) {
@@ -61,23 +70,27 @@ export function useLanyard(userId: string | undefined) {
 
     let isMounted = true;
     let ws: WebSocket | null = null;
-    let heartbeatTimer: NodeJS.Timeout | null = null;
+    let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    const abortController = new AbortController();
 
-    // 1. İlk yükleme için anında REST çağrısı
-    fetch(`https://api.lanyard.rest/v1/users/${userId}`)
-      .then((res) => res.json())
+    fetch(`https://api.lanyard.rest/v1/users/${userId}`, {
+      signal: abortController.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
-        if (isMounted && json?.success && json?.data) {
+        if (!isMounted) return;
+        if (json?.success && json?.data) {
           setData(json.data);
-          setLoading(false);
         }
+        setLoading(false);
       })
       .catch(() => {
         if (isMounted) setLoading(false);
       });
 
-    // 2. Canlı anlık güncellemeler için WebSocket
     const connectWS = () => {
+      if (!isMounted) return;
       try {
         const socket = new WebSocket("wss://api.lanyard.rest/socket");
         ws = socket;
@@ -86,16 +99,13 @@ export function useLanyard(userId: string | undefined) {
           if (!isMounted) return;
           try {
             const msg = JSON.parse(event.data);
-
-            if (msg.op === 1) {
-              // Hello -> heartbeat başlat ve subscribe ol
-              const interval = msg.d.heartbeat_interval;
+            if (msg.op === 1 && msg.d?.heartbeat_interval) {
               if (heartbeatTimer) clearInterval(heartbeatTimer);
               heartbeatTimer = setInterval(() => {
                 if (socket.readyState === WebSocket.OPEN) {
                   socket.send(JSON.stringify({ op: 3 }));
                 }
-              }, interval);
+              }, msg.d.heartbeat_interval);
 
               socket.send(
                 JSON.stringify({
@@ -103,14 +113,15 @@ export function useLanyard(userId: string | undefined) {
                   d: { subscribe_to_id: userId },
                 })
               );
-            } else if (msg.t === "INIT_STATE" || msg.t === "PRESENCE_UPDATE") {
-              if (msg.d) {
-                setData(msg.d);
-                setLoading(false);
-              }
+            } else if (
+              (msg.t === "INIT_STATE" || msg.t === "PRESENCE_UPDATE") &&
+              msg.d
+            ) {
+              setData(msg.d);
+              setLoading(false);
             }
           } catch {
-            // JSON parse hatası
+            // Geçersiz soket yükünü yoksay
           }
         };
 
@@ -119,14 +130,16 @@ export function useLanyard(userId: string | undefined) {
         };
 
         socket.onclose = () => {
-          if (heartbeatTimer) clearInterval(heartbeatTimer);
+          if (heartbeatTimer) {
+            clearInterval(heartbeatTimer);
+            heartbeatTimer = null;
+          }
           if (isMounted) {
-            // 5 saniye sonra yeniden bağlanmayı dene
-            setTimeout(connectWS, 5000);
+            reconnectTimer = setTimeout(connectWS, 5000);
           }
         };
       } catch {
-        // WS bağlantı hatası
+        // WebSocket desteklenmiyorsa sessizce REST verisiyle devam et
       }
     };
 
@@ -134,7 +147,9 @@ export function useLanyard(userId: string | undefined) {
 
     return () => {
       isMounted = false;
+      abortController.abort();
       if (heartbeatTimer) clearInterval(heartbeatTimer);
+      if (reconnectTimer) clearTimeout(reconnectTimer);
       if (ws) ws.close();
     };
   }, [userId]);
