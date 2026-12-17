@@ -18,6 +18,10 @@
 - [x] `SiteHeader.tsx` & `ThemeToggle.tsx` — Tek satır mobil uyumlu üst bar, `aria-current="page"` + alt çizgi göstergesi, FOUC'suz tema geçişi
 - [x] `LanyardProvider.tsx` & `LivePresenceStrip.tsx` — Tek paylaşımlı Lanyard bağlantısı, kırık görsel yedeği, GPU `scaleX` ilerleme çizgisi
 - [x] `SiteFooter.tsx`, `Section.tsx`, `ExternalLink.tsx`, `icon.svg`
+- [x] `/projeler/` (`src/app/projeler/page.tsx`) — Filtreli (Hepsi / Yayında / Açık kaynak / Private) proje listesi; `ProjectList.tsx` (client), `ProjectItem.tsx` (hairline satır, kutu/ekran görüntüsü yok)
+- [x] Ana sayfa `Projeler` bölümü — `featured` işaretli 4 proje + "Tüm projeler" linki
+- [x] `src/data/projects.ts` — Tek veri kaynağı; yeni proje = diziye bir obje. Private projelerde link ve görsel yok. Küçük FiveM scriptleri bilinçli olarak listeye alınmadı.
+- [x] `SiteHeader.tsx` — `Projeler` linki eklendi; 375px'te `İletişim` gizlendi (taşmayı önlemek için, e-posta footer'da)
 
 ## Doğrulama Özeti
 - `npx tsc --noEmit` ve `npm run build` (`output: 'export'` -> `out/`): **0 hata**

@@ -2,10 +2,11 @@ import Link from "next/link";
 import { site } from "@/data/portfolio";
 import ThemeToggle from "@/components/ThemeToggle";
 
-type Page = "home" | "hobby";
+type Page = "home" | "projects" | "hobby";
 
 const links: { href: string; label: string; page: Page }[] = [
   { href: "/", label: "Hakkımda", page: "home" },
+  { href: "/projeler/", label: "Projeler", page: "projects" },
   { href: "/hobi/", label: "Hobi", page: "hobby" },
 ];
 
@@ -40,7 +41,7 @@ export default function SiteHeader({ current }: { current: Page }) {
 
           <a
             href={`mailto:${site.email}`}
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-muted transition-colors duration-150 hover:text-fg sm:px-3"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-muted transition-colors duration-150 hover:text-fg sm:inline-flex sm:px-3"
           >
             İletişim
           </a>

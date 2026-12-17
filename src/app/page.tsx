@@ -5,6 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import Section from "@/components/Section";
 import ExternalLink from "@/components/ExternalLink";
 import LivePresenceStrip from "@/components/LivePresenceStrip";
+import ProjectItem from "@/components/ProjectItem";
+import { featuredProjects } from "@/data/projects";
 
 export default function Home() {
   const { home, hobby } = site;
@@ -116,6 +118,22 @@ export default function Home() {
                 </ul>
               </div>
             ))}
+          </div>
+        </Section>
+
+        {/* Seçili Projeler */}
+        <Section label="Projeler">
+          <div className="space-y-9">
+            {featuredProjects.map((project) => (
+              <ProjectItem key={project.slug} project={project} />
+            ))}
+
+            <Link
+              href="/projeler/"
+              className="editorial-link inline-flex min-h-11 items-center text-sm font-medium"
+            >
+              Tüm projeler
+            </Link>
           </div>
         </Section>
 
