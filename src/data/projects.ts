@@ -51,8 +51,8 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Tailwind"],
     status: "live",
     repoUrl: "https://github.com/Akyolm383/preview",
-    liveUrl: "https://preview.ramazanakyol.me/",
-    liveLabel: "preview.ramazanakyol.me",
+    liveUrl: "https://p.ramazanakyol.me/",
+    liveLabel: "p.ramazanakyol.me",
     featured: true,
   },
   {
